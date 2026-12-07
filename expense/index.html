@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020"><meta name="description" content="A simple personal expense tracker.">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>PARAKRAM · Expense Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1b;--panel:rgba(22,31,52,.78);--line:rgba(148,163,184,.17);--text:#f4f7ff;--muted:#9aa8c0;--blue:#6aa9ff;--green:#55d6a3;--red:#ff7c8d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1c3560 0,transparent 38%),radial-gradient(ellipse at 100% 20%,#203052 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(980px,100%);margin:auto;padding:20px 16px 44px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#3166a7,#152642);border:1px solid #6aa9ff66;font-size:21px}.brand strong{display:block;letter-spacing:1px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.2px}.back{border:1px solid var(--line);background:#ffffff0a;color:var(--text);padding:9px 12px;border-radius:12px;text-decoration:none}
+.hero{padding:22px;border:1px solid #83b5ff30;border-radius:22px;background:linear-gradient(120deg,#1b3b67bb,#17243dbb);box-shadow:0 18px 55px #0003}.eyebrow{font-size:10px;letter-spacing:2px;color:#9ec9ff;font-weight:800}.hero h1{font-size:clamp(26px,5vw,38px);margin:6px 0}.hero p{color:#c4d3e9;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:14px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;backdrop-filter:blur(18px);box-shadow:0 12px 30px #0002}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:clamp(18px,4vw,25px);display:block;margin-top:4px}.positive{color:var(--green)}.layout{display:grid;grid-template-columns: minmax(0,1.25fr) minmax(260px,.75fr);gap:13px}.heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 13px}.heading h2{font-size:17px;margin:0}.muted{color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted)}input,select{width:100%;min-width:0;border:1px solid var(--line);background:#0d1526;color:var(--text);padding:11px 12px;border-radius:11px;outline:none}input:focus,select:focus{border-color:var(--blue)}.btn{border:1px solid var(--line);border-radius:11px;background:#ffffff0c;color:var(--text);padding:10px 13px}.btn.primary{background:linear-gradient(100deg,#287be0,#4a9bff);border-color:#5aa2ff;color:white;font-weight:700}.btn.danger{color:#ff9ba7}.btn.small{font-size:11px;padding:6px 9px}.actions{display:flex;gap:7px;flex-wrap:wrap}.filters{display:flex;gap:8px;margin-bottom:12px}.filters>*{flex:1}.expense-list{display:grid;gap:8px}.expense{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#ffffff06}.emoji{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#6aa9ff17;font-size:20px;flex:none}.details{flex:1;min-width:0}.details strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.details small{color:var(--muted);font-size:11px}.amount{font-weight:750;white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:28px 12px}.barrow{display:grid;grid-template-columns:88px 1fr 70px;gap:8px;align-items:center;margin:11px 0;font-size:11px}.bar{height:8px;border-radius:20px;background:#ffffff10;overflow:hidden}.bar span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#438df0,#71c6ff)}.barrow b{text-align:right}.foot{text-align:center;color:#71819c;font-size:10px;margin-top:22px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1c2d49;border:1px solid #6aa9ff55;padding:10px 15px;border-radius:12px;display:none;z-index:4}.toast.show{display:block}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.wrap{padding:14px 12px 32px}.hero{padding:18px}.stats{gap:7px}.stat{padding:12px}.stat small{font-size:10px}.top{margin-bottom:14px}}
+@media(max-width:390px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">₹</div><div><strong>EXPENSE TRACKER</strong><small>PARAKRAM · PERSONAL FINANCE</small></div></div><a class="back" href="../">← PARAKRAM</a></header>
+<section class="hero"><div class="eyebrow">YOUR MONEY, CLEARLY</div><h1>Monthly overview</h1><p>Track everyday spending, understand your habits and keep everything saved on this device.</p></section>
+<section class="stats"><div class="stat"><small>This month spent</small><strong id="monthTotal">₹0</strong></div><div class="stat"><small>All-time expenses</small><strong id="allTotal">₹0</strong></div><div class="stat"><small>Transactions</small><strong id="count">0</strong></div></section>
+<div class="layout">
+<section class="panel"><div class="heading"><h2 id="formTitle">Add an expense</h2><span class="muted" style="font-size:10px">LOCAL SAVE</span></div>
+<form id="expenseForm"><div class="formgrid">
+<div class="field full"><label for="title">Expense name</label><input id="title" maxlength="60" placeholder="e.g. Lunch, notebook" required></div>
+<div class="field"><label for="amount">Amount (₹)</label><input id="amount" type="number" min="1" max="10000000" step="0.01" placeholder="250" required></div>
+<div class="field"><label for="category">Category</label><select id="category"><option>Food</option><option>Travel</option><option>Education</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Entertainment</option><option>Other</option></select></div>
+<div class="field full"><label for="date">Date</label><input id="date" type="date" required></div>
+<div class="field full"><div class="actions"><button class="btn primary" id="saveBtn" type="submit">＋ Add expense</button><button class="btn" id="cancelEdit" type="button" hidden>Cancel edit</button><button class="btn" id="sampleBtn" type="button">Load sample data</button></div></div>
+</div></form>
+</section>
+<section class="panel"><div class="heading"><h2>Category breakdown</h2><span class="muted" style="font-size:10px">THIS MONTH</span></div><div id="breakdown"><p class="empty">Add an expense to see your spending categories.</p></div></section>
+</div>
+<section class="panel" style="margin-top:13px"><div class="heading"><h2>Transactions</h2><span class="muted" id="listLabel" style="font-size:10px">ALL EXPENSES</span></div>
+<div class="filters"><input id="monthFilter" type="month" aria-label="Filter by month"><select id="categoryFilter" aria-label="Filter by category"><option value="All">All categories</option><option>Food</option><option>Travel</option><option>Education</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Entertainment</option><option>Other</option></select></div>
+<div class="expense-list" id="expenseList"><div class="empty">No expenses yet. Add one above to get started.</div></div></section>
+<p class="foot">Your entries stay in this browser on this device. This is a personal tracker, not a bank account or official financial record.</p>
+</div><div class="toast" id="toast" role="status"></div>
+<script>
+const KEY='parakram_expense_tracker_v1';
+const $=id=>document.getElementById(id);
+const today=new Date();const monthKey=d=>d.slice(0,7);
+$('date').value=today.toISOString().slice(0,10);$('monthFilter').value=monthKey($('date').value);
+let expenses=[];let editing=null;
+try{expenses=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(expenses))expenses=[];}catch{expenses=[];}
+const icons={Food:'🍱',Travel:'🚌',Education:'📚',Shopping:'🛍️',Bills:'🧾',Health:'💊',Entertainment:'🎮',Other:'📦'};
+const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n);
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem(KEY,JSON.stringify(expenses));render();}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2100);}
+function resetForm(){editing=null;$('expenseForm').reset();$('date').value=today.toISOString().slice(0,10);$('formTitle').textContent='Add an expense';$('saveBtn').textContent='＋ Add expense';$('cancelEdit').hidden=true;}
+$('expenseForm').addEventListener('submit',e=>{e.preventDefault();const title=$('title').value.trim(),amount=Number($('amount').value),date=$('date').value,category=$('category').value;if(!title||!Number.isFinite(amount)||amount<=0||!date){toast('Please enter valid expense details.');return;}if(editing){const item=expenses.find(x=>x.id===editing);if(item)Object.assign(item,{title,amount,date,category});toast('Expense updated.');}else{expenses.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title,amount,date,category});toast('Expense saved.');}resetForm();persist();});
+$('cancelEdit').onclick=resetForm;
+function editExpense(id){const x=expenses.find(e=>e.id===id);if(!x)return;editing=id;$('title').value=x.title;$('amount').value=x.amount;$('category').value=x.category;$('date').value=x.date;$('formTitle').textContent='Edit expense';$('saveBtn').textContent='Save changes';$('cancelEdit').hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
+function deleteExpense(id){const x=expenses.find(e=>e.id===id);if(!x)return;if(!confirm('Delete "'+x.title+'"?'))return;expenses=expenses.filter(e=>e.id!==id);persist();toast('Expense deleted.');}
+function render(){const thisMonth=monthKey(today.toISOString().slice(0,10));const monthly=expenses.filter(x=>monthKey(x.date)===thisMonth);$('monthTotal').textContent=money(monthly.reduce((s,x)=>s+x.amount,0));$('allTotal').textContent=money(expenses.reduce((s,x)=>s+x.amount,0));$('count').textContent=expenses.length;
+const sums={};monthly.forEach(x=>sums[x.category]=(sums[x.category]||0)+x.amount);const sorted=Object.entries(sums).sort((a,b)=>b[1]-a[1]);$('breakdown').innerHTML=sorted.length?sorted.map(([k,v])=>'<div class="barrow"><span>'+icons[k]+' '+safe(k)+'</span><div class="bar"><span style="width:'+Math.max(2,v/Math.max(...sorted.map(x=>x[1]))*100)+'%"></span></div><b>'+money(v)+'</b></div>').join(''):'<p class="empty">No spending recorded this month.</p>';
+const m=$('monthFilter').value,cat=$('categoryFilter').value;const list=expenses.filter(x=>(!m||monthKey(x.date)===m)&&(cat==='All'||x.category===cat)).sort((a,b)=>b.date.localeCompare(a.date));$('listLabel').textContent=list.length+' TRANSACTION'+(list.length===1?'':'S');$('expenseList').innerHTML=list.length?list.map(x=>'<article class="expense"><div class="emoji">'+(icons[x.category]||'📦')+'</div><div class="details"><strong>'+safe(x.title)+'</strong><small>'+safe(x.category)+' · '+safe(x.date)+'</small></div><span class="amount">'+money(x.amount)+'</span><div class="actions"><button class="btn small" data-edit="'+safe(x.id)+'" aria-label="Edit '+safe(x.title)+'">Edit</button><button class="btn small danger" data-delete="'+safe(x.id)+'" aria-label="Delete '+safe(x.title)+'">×</button></div></article>').join(''):'<div class="empty">No matching expenses found.</div>';}
+$('monthFilter').onchange=render;$('categoryFilter').onchange=render;
+$('expenseList').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit)editExpense(edit.dataset.edit);if(del)deleteExpense(del.dataset.delete);});
+$('sampleBtn').onclick=()=>{if(expenses.length&&!confirm('Add sample transactions to your current list?'))return;const d=today.toISOString().slice(0,10),prev=new Date(today.getFullYear(),today.getMonth(),Math.max(1,today.getDate()-2)).toISOString().slice(0,10);expenses.push({id:'sample-'+Date.now()+'-1',title:'Notebook',amount:65,date:d,category:'Education'},{id:'sample-'+Date.now()+'-2',title:'Bus fare',amount:40,date:d,category:'Travel'},{id:'sample-'+Date.now()+'-3',title:'Snacks',amount:85,date:prev,category:'Food'});persist();toast('Sample transactions added.');};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script></body></html>
